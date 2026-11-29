@@ -50,6 +50,19 @@ Each question in `js/exams/exam-1.js` (and the other exam files) looks like this
 1. Copy `js/exams/exam-2.js` to a new file, such as `js/exams/exam-3.js`.
 2. At the top of the new file, change `id` (any new, unique text; it keeps saved progress separate), `title` and `subtitle`, then replace the questions.
 3. Add `"exam-3"` to that subject's `exams` in `js/exams/list.js`. It shows up on the homepage as a new card. For a new subject, add a new `{ subject, exams }` entry instead.
+4. Bump the release version (next section) before you push.
+
+## Releasing an update
+
+Browsers keep copies of the site's files for a few minutes. Right after a push, a visitor could get a mix of old and new files, which can break the page. To prevent that, every stylesheet and script link in `index.html` and `exam.html` ends in a version tag like `?v=2`. A new number makes browsers fetch fresh copies. Exam and app files loaded by script pick up the same number automatically.
+
+Before each push that changes CSS or JavaScript, bump the number everywhere at once (here from 2 to 3):
+
+```bash
+sed -i 's/?v=2"/?v=3"/g' index.html exam.html
+```
+
+Then check with `git diff` that every link changed, and commit and push as usual.
 
 ## Saving results to a Google Sheet
 

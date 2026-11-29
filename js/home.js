@@ -6,6 +6,9 @@
   const CONFIG = window.EXAM_CONFIG || {};
   const MINUTES = CONFIG.durationMinutes || 45;
   const container = document.getElementById("subjects");
+  // Reuse this file's own ?v= release version so the exam files load fresh too.
+  const version = new URL(document.currentScript.src).searchParams.get("v");
+  const suffix = version ? `?v=${version}` : "";
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -21,7 +24,7 @@
   function loadExam(name) {
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = `js/exams/${name}.js`;
+      script.src = `js/exams/${name}.js${suffix}`;
       script.onload = () => resolve(window.EXAM);
       script.onerror = reject;
       document.body.append(script);
