@@ -9,6 +9,8 @@
   const LETTERS = ["A", "B", "C", "D", "E", "F"];
   const DURATION_SEC = (CONFIG.durationMinutes || 45) * 60;
   const GOAL = CONFIG.goalPercent || 70;
+  // The "neuro-exam:" prefix predates other subjects; it stays so saved progress isn't lost.
+  // js/home.js reads the same key.
   const STORAGE_KEY = "neuro-exam:" + EXAM.id;
 
   // ---------- Small helpers ----------
@@ -406,7 +408,7 @@
   }
 
   function verdictFor(percent) {
-    if (percent >= 85) return "Excellent work. You're in great shape for Friday.";
+    if (percent >= 85) return "Excellent work. You're in great shape for the exam.";
     if (percent >= GOAL) return "Solid. You're at the goal; the review below will tighten up the rest.";
     if (percent >= GOAL - 10) return "Close to the goal. The topics below show exactly where to focus.";
     return "Lots to gain from the review. Start with the topics at the bottom of the breakdown.";

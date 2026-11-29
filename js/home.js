@@ -1,11 +1,11 @@
-// Homepage: one card per exam in js/exams/list.js, showing whether it's
-// not started, in progress, or finished on this device.
+// Homepage: a section per subject in js/exams/list.js, with one card per exam
+// showing whether it's not started, in progress, or finished on this device.
 (function () {
   "use strict";
 
   const CONFIG = window.EXAM_CONFIG || {};
   const MINUTES = CONFIG.durationMinutes || 45;
-  const list = document.getElementById("exam-cards");
+  const container = document.getElementById("subjects");
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -65,14 +65,21 @@
   }
 
   (async function () {
-    const cards = [];
-    for (const [index, name] of window.EXAM_LIST.entries()) {
-      try {
-        cards.push(renderCard(name, await loadExam(name), index));
-      } catch (err) {
-        cards.push(el("li", { class: "exam-card" }, el("p", { class: "lede" }, `Couldn't load ${name}.`)));
+    const sections = [];
+    for (const group of window.EXAM_SUBJECTS) {
+      const cards = [];
+      for (const [index, name] of group.exams.entries()) {
+        try {
+          cards.push(renderCard(name, await loadExam(name), index));
+        } catch (err) {
+          cards.push(el("li", { class: "exam-card" }, el("p", { class: "lede" }, `Couldn't load ${name}.`)));
+        }
       }
+      sections.push(el("section", { class: "subject" },
+        el("h2", { class: "subject-title" }, group.subject),
+        el("ul", { class: "exam-cards", "aria-label": `${group.subject} exams` }, ...cards)
+      ));
     }
-    list.replaceChildren(...cards);
+    container.replaceChildren(...sections);
   })();
 })();

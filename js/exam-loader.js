@@ -4,7 +4,8 @@
   "use strict";
 
   const name = new URLSearchParams(window.location.search).get("exam");
-  if (!window.EXAM_LIST.includes(name)) {
+  const known = window.EXAM_SUBJECTS.flatMap((group) => group.exams);
+  if (!known.includes(name)) {
     window.location.replace("index.html");
     return;
   }

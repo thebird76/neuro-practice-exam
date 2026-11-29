@@ -1,2 +1,5 @@
 # Local Claude Code settings
 .claude/
+
+# Course materials used to write questions. These must never be published.
+materials/

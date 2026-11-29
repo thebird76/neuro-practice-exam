@@ -1,6 +1,6 @@
-# Neuro Practice Exam
+# Summative Practice
 
-A lightweight, timed practice exam for a second-year medical school neuro summative. It's a static website (plain HTML, CSS and JavaScript, no build step), hosted for free on GitHub Pages. Results can be saved to a Google Sheet.
+Lightweight, timed practice exams for second-year medical school summatives, grouped by subject. It's a static website (plain HTML, CSS and JavaScript, no build step), hosted for free on GitHub Pages. Results can be saved to a Google Sheet.
 
 ## What's in here
 
@@ -10,8 +10,8 @@ A lightweight, timed practice exam for a second-year medical school neuro summat
 | `exam.html` | The exam page: start screen, exam screen, results screen. Opened as `exam.html?exam=exam-1` |
 | `css/styles.css` | All styling, including dark mode and phone layout |
 | `js/config.js` | Settings: time limit, goal score, results URL, closing note (and the name that unlocks it) |
-| `js/exams/list.js` | Which exams appear on the homepage, in order |
-| `js/exams/exam-1.js`, `exam-2.js` | Each exam's questions, answers and explanations |
+| `js/exams/list.js` | Which exams appear on the homepage, grouped by subject, in order |
+| `js/exams/exam-1.js`, `exam-2.js`, `heme-onc-1.js` | Each exam's questions, answers and explanations (neuro exams 1 and 2, heme/onc exam 1) |
 | `js/exam-loader.js` | Loads the exam named in the address, then the app |
 | `js/app.js` | Timer, navigation, grading, results and review |
 | `images/` | Diagrams used in questions |
@@ -49,11 +49,11 @@ Each question in `js/exams/exam-1.js` (and the other exam files) looks like this
 
 1. Copy `js/exams/exam-2.js` to a new file, such as `js/exams/exam-3.js`.
 2. At the top of the new file, change `id` (any new, unique text; it keeps saved progress separate), `title` and `subtitle`, then replace the questions.
-3. Add `"exam-3"` to the list in `js/exams/list.js`. It shows up on the homepage as a new card.
+3. Add `"exam-3"` to that subject's `exams` in `js/exams/list.js`. It shows up on the homepage as a new card. For a new subject, add a new `{ subject, exams }` entry instead.
 
 ## Saving results to a Google Sheet
 
-1. Create a new Google Sheet (sheets.new) and name it something like "Neuro exam results".
+1. Create a new Google Sheet (sheets.new) and name it something like "Summative practice results".
 2. In the sheet, open **Extensions → Apps Script**.
 3. Delete what's in the editor, paste in the contents of `google-apps-script/Code.gs`, and save.
 4. Click **Deploy → New deployment**. For type, choose **Web app**.

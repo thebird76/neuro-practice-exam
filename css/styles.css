@@ -101,6 +101,13 @@ a.btn.primary { color: var(--accent-text); }
 .home-head { margin-bottom: 28px; }
 .home-head h1 { font-size: 2.1rem; }
 .home-head .lede { max-width: 60ch; margin-bottom: 0; }
+.subject + .subject { margin-top: 36px; }
+.subject-title {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
 .exam-cards {
   list-style: none;
   padding: 0;

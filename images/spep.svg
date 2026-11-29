@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" font-family="Helvetica, Arial, sans-serif">
+  <rect width="520" height="300" rx="12" fill="#ffffff"/>
+
+  <!-- Axis -->
+  <line x1="40" y1="240" x2="490" y2="240" stroke="#3a3f4a" stroke-width="2"/>
+
+  <!-- Densitometry tracing: albumin, alpha-1, alpha-2, beta, then a narrow spike in the gamma region -->
+  <path d="M40 240 C80 240 92 58 112 58 C132 58 140 236 160 236
+           C170 234 175 214 180 214 C185 214 192 236 205 236
+           C215 236 222 184 230 184 C238 184 248 236 262 236
+           C276 236 282 190 290 190 C298 190 306 236 322 237
+           C350 238 372 236 381 228 C386 214 386 74 391 74 C396 74 396 214 401 228
+           C412 238 444 240 490 240 Z"
+        fill="#dfe3ea" stroke="#1d2330" stroke-width="2.5" stroke-linejoin="round"/>
+
+  <g font-size="13" fill="#1d2330" text-anchor="middle">
+    <text x="112" y="262">Albumin</text>
+    <text x="180" y="262">α1</text>
+    <text x="230" y="262">α2</text>
+    <text x="290" y="262">β</text>
+    <text x="391" y="262">γ</text>
+  </g>
+  <text x="265" y="288" text-anchor="middle" font-size="12" fill="#5b6577">Serum protein electrophoresis, schematic (not to scale)</text>
+</svg>
